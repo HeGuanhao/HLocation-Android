@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:gravity="center"
+    android:background="#FFFFFF" android:clickable="true">
+    <ImageView android:layout_width="64dp" android:layout_height="64dp"
+        android:src="@mipmap/ic_launcher" android:importantForAccessibility="no" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:text="@string/app_name"
+        android:textSize="24sp" android:textStyle="bold" android:textColor="#142D29" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="@string/loading"
+        android:textSize="15sp" android:textColor="#4B6560" />
+    <Button android:id="@+id/direct" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="24dp" android:minWidth="192dp" android:minHeight="56dp"
+        android:backgroundTint="@color/jade" android:textColor="#FFFFFF"
+        android:text="@string/use_coordinates" android:textSize="16sp" android:textStyle="bold" />
+</LinearLayout>

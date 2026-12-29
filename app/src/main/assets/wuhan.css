@@ -1,0 +1,5 @@
+.wh-tag{display:flex;align-items:center;justify-content:center;font:600 12px/1.2 system-ui,"Microsoft YaHei",sans-serif;color:#61458a;background:#fffdffed;border:1px solid #ad93cb;border-radius:9px;box-shadow:0 1px 5px #32224828;white-space:nowrap;cursor:pointer}
+.wh-tag span{pointer-events:none}
+.wh-tag:before{content:"";width:6px;height:6px;background:#865dbe;margin-right:5px;border-radius:50%}
+.wh-tag:after{content:"";position:absolute;top:-6px;left:50%;width:7px;height:7px;margin-left:-4px;transform:rotate(45deg);background:inherit;border-top:1px solid #ad93cb;border-left:1px solid #ad93cb}
+.wh-tag:hover,.wh-tag:focus{background:#f5efff;color:#432478}

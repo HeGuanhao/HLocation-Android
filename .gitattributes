@@ -1,0 +1,4 @@
+* text=auto eol=lf
+app/src/main/assets/leaflet/* -text -whitespace
+*.png binary
+*.jar binary

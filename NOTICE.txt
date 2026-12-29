@@ -1,0 +1,19 @@
+HLocation Android 1.0.1
+Android mock location utility for authorized development and testing.
+
+Licensed under GPL-3.0-or-later. See LICENSE. No warranty.
+The mark, coordinate transformations, city presets and related tests were
+adapted from HLocation https://github.com/HeGuanhao/HLocation at 41fd94d.
+
+Leaflet 1.9.4 https://leafletjs.com/ is bundled under the BSD 2-Clause
+license. The complete notice is in app/src/main/assets/leaflet/LICENSE.
+Online mainland street map © AMap / AutoNavi https://www.amap.com/
+Global map data © OpenStreetMap contributors https://www.openstreetmap.org/copyright
+Map tiles are requested when browsing and are not bundled in this project.
+No affiliation with Google, device vendors or map providers is implied.
+
+The Wuhan database in wuhan-data.js is adapted from © OpenStreetMap contributors
+https://www.openstreetmap.org/copyright via the 2026-12-28 Geofabrik Hubei extract.
+https://download.geofabrik.de/asia/china/hubei.html
+The database is distributed under ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Changes include selection, geometry simplification, categories and search aliases.

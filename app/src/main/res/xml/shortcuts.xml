@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="coordinates" android:shortcutShortLabel="@string/coordinates"
+        android:icon="@mipmap/ic_launcher">
+        <intent android:action="io.github.heguanhao.hlocation.COORDINATES"
+            android:targetPackage="io.github.heguanhao.hlocation"
+            android:targetClass="io.github.heguanhao.hlocation.MainActivity" />
+    </shortcut>
+</shortcuts>

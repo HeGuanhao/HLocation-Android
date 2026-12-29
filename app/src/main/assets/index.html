@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://wprd02.is.autonavi.com https://tile.openstreetmap.org; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>HLocation</title>
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="wuhan.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <img src="mark.svg" width="31" height="31" alt="">
+    <strong>HLocation</strong>
+    <button id="status" class="status"><span class="dot"></span><span id="state">未模拟</span></button>
+    <button id="help" class="icon" aria-label="使用指南" data-icon="help"></button>
+  </header>
+  <main>
+    <section class="canvas" aria-label="地图选点">
+      <div id="map"></div>
+      <div class="toolbar">
+        <button id="search"><i data-icon="search"></i>搜索武汉商圈、餐馆或坐标</button>
+        <button id="layer" class="icon" data-icon="layer" aria-label="切换地图"></button>
+      </div>
+      <button id="offline" hidden><i data-icon="retry"></i>底图未加载，点此重试</button>
+      <div class="map-buttons">
+        <div class="zoom">
+          <button id="plus" class="icon" data-icon="plus" aria-label="放大地图"></button>
+          <button id="minus" class="icon" data-icon="minus" aria-label="缩小地图"></button>
+        </div>
+        <button id="focus" class="icon" data-icon="focus" aria-label="回到所选位置"></button>
+      </div>
+      <button id="credit">© 高德地图 · © OpenStreetMap</button>
+    </section>
+    <section class="card">
+      <div class="title-row">
+        <h1 id="place">武汉市</h1>
+        <button id="nudge" class="minor"><i data-icon="move"></i>微调</button>
+        <button id="edit" class="minor"><i data-icon="edit"></i>坐标</button>
+      </div>
+      <div class="coords">
+        <button id="system" aria-label="切换高德或 GPS 坐标"><span id="crsName">GCJ-02</span><i data-icon="switch"></i></button>
+        <button id="copy" aria-label="复制经度和纬度"><span id="pair"></span><i data-icon="copy"></i></button>
+      </div>
+      <div id="adjust" hidden>
+        <div id="steps" aria-label="微调距离"></div>
+        <div class="directions">
+          <button data-move="west"><i data-icon="left"></i>西</button>
+          <button data-move="north"><i data-icon="up"></i>北</button>
+          <button data-move="south"><i data-icon="down"></i>南</button>
+          <button data-move="east"><i data-icon="right"></i>东</button>
+        </div>
+      </div>
+      <button id="running" hidden><span class="live-dot"></span><span id="activeText"></span><i data-icon="right"></i></button>
+      <div id="hint" aria-live="polite"></div>
+      <div class="actions">
+        <button id="stop" class="stop" hidden><i data-icon="stop"></i><span id="stopText">停止模拟</span></button>
+        <button id="primary" class="primary"><i id="primaryIcon" data-icon="send"></i><span id="primaryText">开始模拟</span></button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="overlay" hidden>
+  <div id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 id="panelTitle"></h2>
+      <button id="close" class="icon" data-icon="close" aria-label="关闭"></button>
+    </div>
+    <div id="searchPanel" hidden>
+      <form id="entry">
+        <label for="query">武汉地标、城市，或经度和纬度</label>
+        <div class="input-row">
+          <input id="query" maxlength="80" placeholder="如 光谷创新天地、武汉大悦城" autocomplete="off" enterkeyhint="go">
+          <button class="primary" id="go" type="submit">预览</button>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div class="choice" id="inputTypes">
+          <button type="button" data-crs="gcj">高德 · GCJ-02</button>
+          <button type="button" data-crs="gps">GPS · WGS-84</button>
+        </div>
+      </form>
+      <div id="placeResults" hidden></div>
+      <div id="browse">
+        <h3>武汉商圈</h3>
+        <div id="districts"></div>
+        <h3>常用城市</h3>
+        <div id="cities"></div>
+      </div>
+      <button class="data-credit" id="osmCredit">武汉地标数据 © OpenStreetMap 贡献者</button>
+    </div>
+    <div id="layerPanel" hidden>
+      <button id="china" class="row"><i data-icon="city"></i><span>高德详细地图<small>中国大陆 · 商场和餐饮 · GCJ-02</small></span><i data-icon="check"></i></button>
+      <button id="world" class="row"><i data-icon="globe"></i><span>OpenStreetMap<small>全球地图 · WGS-84</small></span><i data-icon="check"></i></button>
+      <p>切换底图会保留所选 GPS 坐标。底图服务会收到浏览区域的瓦片请求。武汉地标可离线查找，数据与底图可能有差异。</p>
+      <button class="data-credit" id="layerCredit">武汉地标 © OpenStreetMap 贡献者 · ODbL</button>
+    </div>
+    <div id="helpPanel" hidden>
+      <p>仅用于获授权的定位测试。模拟会影响使用系统位置的其他应用，部分应用可能不接受模拟位置。</p>
+      <ol>
+        <li><b>开启开发者选项</b><p>在设置的“关于手机”中连续点按版本号 7 次。不同品牌的菜单名称可能不同，无需打开 USB 调试。</p></li>
+        <li><b>选择 HLocation</b><p>进入开发者选项，找到“选择模拟位置信息应用”，选择 HLocation，然后返回。</p></li>
+        <li><b>选点并开始模拟</b><p>开启系统定位，允许使用期间访问大致位置。通知权限可让你在通知栏停止模拟。</p></li>
+      </ol>
+      <div id="checklist">
+        <button class="row" id="developer"><i data-icon="setting"></i><span>开发者选项<small id="devStatus"></small></span><i data-icon="right"></i></button>
+        <button class="row" id="location"><i data-icon="focus"></i><span>系统定位<small id="locStatus"></small></span><i data-icon="right"></i></button>
+        <button class="row" id="permissions"><i data-icon="shield"></i><span>应用权限<small id="permStatus"></small></span><i data-icon="right"></i></button>
+        <button class="row" id="coordinates"><i data-icon="edit"></i><span>坐标模式<small>只输入 GPS 坐标，无需加载地图</small></span><i data-icon="right"></i></button>
+      </div>
+      <p>返回桌面后服务可继续运行。用完请点“停止模拟”，并在地图中核实真实位置。如果异常退出，请重新打开本应用清理。仍未恢复时请重启手机后复核。</p>
+      <p class="about">HLocation Android 1.0.1 · GPL-3.0-or-later<br>本机处理坐标，不保存选点历史。地图使用 Leaflet 1.9.4。</p>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="leaflet/leaflet.js"></script>
+<script src="places.js"></script>
+<script src="wuhan-data.js"></script>
+<script src="wuhan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
