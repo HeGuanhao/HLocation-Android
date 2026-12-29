@@ -13,7 +13,7 @@ button:focus{outline:2px solid var(--jade);outline-offset:1px}
 button:focus:not(:focus-visible){outline:none}
 #close:focus{outline:none;background:var(--tint);color:var(--jade)}
 i{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center}
-svg{width:21px;height:21px;flex-shrink:0}
+:not(.leaflet-overlay-pane)>svg{width:21px;height:21px;flex-shrink:0}
 header,.title-row,.coords,.actions,.toolbar,.panel-head,.input-row,.choice,.directions,#steps{display:flex;align-items:center}
 header{height:58px;flex-shrink:0;padding:0 10px 0 17px;background:#fff;position:relative;z-index:4}
 header strong{font-size:20px;letter-spacing:-.7px;margin-left:9px}

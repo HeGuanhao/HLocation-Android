@@ -56,6 +56,7 @@ test('武汉商圈按钮和别名只预览，不自动应用',async t=>{
   await p.locator('#go').tap();
   assert.equal(await p.locator('#place').textContent(),'光谷创新天地');
   assert.deepEqual(await p.evaluate(()=>point),[30.486429,114.506382]);
+  assert.ok(await p.locator('.leaflet-overlay-pane > svg').first().evaluate(el=>el.getBoundingClientRect().width>300));
   assert.ok(!await p.evaluate(()=>commands.some(c=>c.action==='apply')));
   await bounds(p);
 });

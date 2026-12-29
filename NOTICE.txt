@@ -1,4 +1,4 @@
-HLocation Android 1.0.1
+HLocation Android 1.0.2
 Android mock location utility for authorized development and testing.
 
 Licensed under GPL-3.0-or-later. See LICENSE. No warranty.

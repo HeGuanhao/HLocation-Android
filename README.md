@@ -1,6 +1,6 @@
 # HLocation Android
 
-[下载 1.0.1 安卓 APK](https://github.com/HeGuanhao/HLocation-Android/releases/download/v1.0.1-beta.1/HLocation-Android-1.0.1.apk) · [测试版说明与 SHA-256](https://github.com/HeGuanhao/HLocation-Android/releases/tag/v1.0.1-beta.1)
+[下载 1.0.2 安卓 APK](https://github.com/HeGuanhao/HLocation-Android/releases/download/v1.0.2-beta.1/HLocation-Android-1.0.2.apk) · [测试版说明与 SHA-256](https://github.com/HeGuanhao/HLocation-Android/releases/tag/v1.0.2-beta.1)
 
 在 Android 8.0 及以上手机上设置系统模拟位置。安装 APK 后可独立使用，无需电脑、USB 调试或 Root。请只在自己有权测试的设备和应用中使用。
 
@@ -8,7 +8,7 @@
 
 ## 第一次使用
 
-1. 在手机上安装 `HLocation-Android-1.0.1.apk`。可将下载包的 SHA-256 与随附的校验文件比对。首次从文件管理器安装 APK 时，系统可能要求允许该来源安装应用。
+1. 在手机上安装 `HLocation-Android-1.0.2.apk`。可将下载包的 SHA-256 与随附的校验文件比对。首次从文件管理器安装 APK 时，系统可能要求允许该来源安装应用。
 2. 打开系统设置，在“关于手机”中连续点按版本号 7 次，按提示开启[开发者选项](https://developer.android.com/studio/debug/dev-options#debugging)。厂商菜单名称可能不同。
 3. 在开发者选项中找到“选择模拟位置信息应用”，选中 **HLocation**，并打开系统定位。应用右上角的问号可查看设置状态并跳转到相关页面。
 4. 点地图或拖动图钉预览，确认后点 **开始模拟**。首次使用时允许“使用应用时”访问大致位置，供[位置前台服务](https://developer.android.com/develop/background-work/services/fgs/service-types#location)使用。Android 13 起可另行选择是否允许通知。
@@ -45,7 +45,7 @@ Windows 下可直接使用 PowerShell 7、JDK 17 或更高版本、Android SDK P
 
 ```powershell
 .\build.ps1
-Get-FileHash .\output\HLocation-Android-1.0.1.apk -Algorithm SHA256
+Get-FileHash .\output\HLocation-Android-1.0.2.apk -Algorithm SHA256
 ```
 
 也可用 `-Jdk`、`-Sdk` 和 `-BuildTools` 指定实际目录。脚本从 Gradle 配置读取版本、包名和 API 级别，使用 aapt2、javac、D8、zipalign 和 apksigner 生成并验证测试安装包。Android Studio 工程使用 AGP 8.13.2，源码未捆绑 Gradle 发行包。
